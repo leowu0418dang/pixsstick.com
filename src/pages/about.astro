@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, FACTORY_FACTS, CERTIFICATIONS } from "../data/site";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: `About ${SITE.name} — ${SITE.legalName}`,
+  url: `${SITE.url}/about/`,
+  description: `PIX-STICK is developed and manufactured by ${SITE.legalName}, founded in Shenzhen in ${SITE.founded}.`,
+};
+---
+
+<BaseLayout
+  title="Factory & Capability — Shenzhen Pix Technology | PIX-STICK"
+  description="PIX-STICK is made by Shenzhen Pix Technology (est. 2018): 150+ patents, 20+ years display engineering, IATF 16949, CE, FCC, RoHS and IP65 quality."
+  canonical="/about/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-glow grid-backdrop py-16 text-white sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Behind the Brand · HOO, PIX-STICK</p>
+      <h1 class="display-xl mt-5">Built by a Flexible<br /><span class="text-sky-400">Display Factory.</span></h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+        PIX-STICK is developed and manufactured by {SITE.legalName} (est. {SITE.founded}), a high-tech enterprise focused on flexible LED display materials and real-world applications.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <img src="/images/factory_building.jpg" alt="Shenzhen Pix Technology factory building" class="w-full rounded-2xl border border-slate-200 object-cover" />
+      </div>
+      <div class="lg:col-span-6">
+        <p class="eyebrow">Who We Are</p>
+        <h2 class="display-md mt-4 text-slate-900">What's Magic? Just Stick It.</h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-600">
+          With 20+ years of display engineering experience, 150+ domestic and international patents, and automotive-grade quality systems, the factory turns flexible-screen technology into dependable, road-ready products.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">
+          Three application fields drive our engineering: vehicle displays, commercial windows and personal consumer electronics. Every PIX-STICK panel is designed from the material up — flexible FPCB circuit, waterproof PU encapsulation, high-brightness RGB LEDs and intuitive app control.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid grid-cols-2 gap-5 border-y border-slate-200 py-10 lg:grid-cols-4">
+      {FACTORY_FACTS.map((f) => (
+        <div>
+          <p class="font-display text-4xl font-bold text-[#2E7FB8]">{f.value}</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#F6F8FB] py-16 sm:py-24">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-6">
+        <p class="eyebrow">Quality &amp; Compliance</p>
+        <h2 class="display-md mt-4 text-slate-900">Engineered for the Road.</h2>
+        <p class="mt-5 text-base leading-relaxed text-slate-600">
+          Waterproof PU glue technology seals the flexible FPCB matrix against moisture, while automotive-grade quality management keeps every batch consistent.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-2">
+          {CERTIFICATIONS.map((c) => (
+            <span class="rounded-full border border-sky-200 bg-white px-4 py-2 font-mono text-xs font-semibold tracking-wider text-[#2E7FB8]">{c}</span>
+          ))}
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <img src="/images/factory_display.jpg" alt="Flexible LED display panels displayed at the factory" class="w-full rounded-2xl border border-slate-200 object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-20">
+    <p class="eyebrow">Explore Further</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="/products/" class="btn btn-dark">See All 7 Models →</a>
+      <a href={SITE.catalogPdf} class="btn btn-outline-dark" download>Download 2027 Catalog ↓</a>
+    </div>
+  </section>
+</BaseLayout>

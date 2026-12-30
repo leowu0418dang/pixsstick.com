@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { APPLICATIONS, SITE, APP_MODES } from "../data/site";
+---
+
+<BaseLayout
+  title="Applications — Trucks, Storefronts & DIY | PIX-STICK"
+  description="See where PIX-STICK flexible LED panels fit: truck windshields with devil eyes, taxi roofs, shopfront glass, food trucks and personal DIY car displays."
+  canonical="/applications/"
+>
+  <section class="hero-glow grid-backdrop py-16 text-white sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Where to Stick It</p>
+      <h1 class="display-xl mt-5">One Panel.<br /><span class="text-sky-400">Endless Places.</span></h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+        Car windows, truck windshields, taxi roofs, shopfront glass, food trucks and event displays — if it has a flat or gently curved surface, PIX-STICK makes it move.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24">
+    <div class="space-y-12">
+      {APPLICATIONS.map((a, i) => (
+        <div class:list={["grid items-center gap-8 lg:grid-cols-12", i % 2 === 1 && "lg:[&>div:first-child]:order-2"]}>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-[#080D18] lg:col-span-7">
+            <img src={a.image} alt={a.title} class="aspect-[16/10] w-full object-cover" loading="lazy" />
+          </div>
+          <div class="lg:col-span-5">
+            <p class="eyebrow">{a.kicker}</p>
+            <h2 class="display-md mt-3 text-slate-900">{a.title}</h2>
+            <p class="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">{a.body}</p>
+            <p class="mt-6 font-mono text-[11px] tracking-[0.14em] text-[#2E7FB8] uppercase">Recommended: {a.models}</p>
+            <a href="/products/" class="btn btn-outline-dark mt-6">Compare Models →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#F6F8FB] py-16 sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow">Create Your Own Look</p>
+      <h2 class="display-lg mt-4 text-slate-900">Six Ways to Make It Yours.</h2>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {APP_MODES.map((m, i) => (
+          <div class="card p-6">
+            <span class="font-mono text-xs font-semibold text-[#2E7FB8]">0{i + 1}</span>
+            <h3 class="mt-3 text-lg font-bold text-slate-900">{m.title}</h3>
+            <p class="mt-2 text-sm text-slate-600">{m.body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10">
+        <a href={SITE.catalogPdf} class="btn btn-dark" download>Download 2027 Catalog ↓</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { PRODUCTS, SITE, CERTIFICATIONS, SERIES_INFO } from "../../data/site";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+const canonical = `/products/${product.slug}/`;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `PIX-STICK ${product.model}`,
+  sku: `PIX-STICK-${product.model}`,
+  description: product.summary,
+  image: [`${SITE.url}${product.image}`],
+  category: `Flexible LED Sign — ${product.series} Series`,
+  material: "PU + FPCB",
+  countryOfOrigin: { "@type": "Country", name: "China" },
+  brand: { "@type": "Brand", name: SITE.name },
+  url: `${SITE.url}${canonical}`,
+};
+---
+
+<BaseLayout
+  title={`PIX-STICK ${product.model} — ${product.pixels} Flexible LED Panel | ${SITE.domain}`}
+  description={`${product.model}: ${product.pixels} (${product.leds} LEDs), ${product.pitch}, ${product.sizeCm}, ${product.power}, ${product.weight}. IP65 PU + FPCB, Bluetooth APP + remote.`}
+  canonical={canonical}
+  image={product.image}
+  jsonLd={jsonLd}
+>
+  <section class="hero-glow grid-backdrop py-14 text-white sm:py-20">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <a href="/products/" class="font-mono text-[11px] tracking-[0.16em] text-sky-300 uppercase hover:underline">← Back to all models</a>
+        <p class="eyebrow eyebrow--light mt-8">{product.series} Series · {product.badge}</p>
+        <h1 class="display-lg mt-4">PIX-STICK {product.model}</h1>
+        <p class="mt-5 text-base leading-relaxed text-white/70">{product.summary}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={SITE.catalogPdf} class="btn btn-primary" download>Download 2027 Catalog ↓</a>
+          <a href="/support/" class="btn btn-outline">Installation &amp; FAQ</a>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl border border-white/12 bg-[#080D18] p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,.85)] sm:p-8">
+          <img src={product.image} alt={`PIX-STICK ${product.model} pixel matrix`} class="w-full h-auto" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key specs -->
+  <section class="wrap py-16 sm:py-20">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {[
+        ["Resolution", product.pixels],
+        ["LED Count", product.leds.toLocaleString()],
+        ["Pixel Pitch", product.pitch],
+        ["Physical Width", `${product.widthMm} mm`],
+        ["Dimensions", product.sizeCm],
+        ["Power", product.power],
+        ["Weight", product.weight],
+        ["Protection", "IP65"],
+      ].map(([label, value]) => (
+        <div class="card p-5">
+          <p class="font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase">{label}</p>
+          <p class="mt-2 font-display text-xl font-bold text-slate-900">{value}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Technical table -->
+  <section class="bg-[#F6F8FB] py-16 sm:py-20">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Technical Specifications</p>
+        <h2 class="display-md mt-4 text-slate-900">Every Detail.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+          {SERIES_INFO[product.series].description}
+        </p>
+        <p class="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-slate-700">
+          <strong class="font-semibold text-[#2E7FB8]">Ideal for:</strong> {product.idealFor}
+        </p>
+      </div>
+      <div class="lg:col-span-8">
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Model</th><td>{product.model}</td></tr>
+              <tr><th>Matrix &amp; LEDs</th><td>{product.pixels} · {product.leds.toLocaleString()} RGB LEDs</td></tr>
+              <tr><th>Pixel Pitch</th><td>{product.pitch}</td></tr>
+              <tr><th>Size (cm / in)</th><td>{product.sizeCm} / {product.sizeIn}</td></tr>
+              <tr><th>Power</th><td>{product.power}</td></tr>
+              <tr><th>Cable</th><td>{product.cable}</td></tr>
+              <tr><th>Power Terminal</th><td>{product.adapter}</td></tr>
+              <tr><th>Weight</th><td>{product.weight}</td></tr>
+              <tr><th>Construction</th><td>PU waterproof glue + FPCB flexible circuit · IP65</td></tr>
+              <tr><th>Control</th><td>Wireless Bluetooth APP (iOS / Android) · one-button remote · 12/24h clock &amp; date · music rhythm bar</td></tr>
+              <tr><th>Individual Box</th><td>{product.colorBox}</td></tr>
+              <tr><th>Master Carton</th><td>{product.masterCarton} · {product.pcsPerCarton} pcs / carton</td></tr>
+              <tr><th>Compliance</th><td>{CERTIFICATIONS.join(" · ")}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+          <p class="font-mono text-[10px] font-semibold tracking-[0.16em] text-amber-700 uppercase">Installation Note</p>
+          <p class="mt-2 leading-relaxed">Clean and dry the glass or flat surface before applying. Bend gently to match curvature — never fold sharply or place heavy pressure on the LED matrix. Connect to a regulated 5V power source matching the model rating.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Includes -->
+  <section class="wrap py-16 sm:py-20">
+    <p class="eyebrow">In the Box</p>
+    <h2 class="display-md mt-4 text-slate-900">Every PIX-STICK Includes.</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {[
+        "PU + FPCB waterproof panel (IP65)",
+        "Full-color RGB LEDs",
+        "Bluetooth APP control (iOS / Android)",
+        "One-button remote control",
+        "Text, Gallery, Doodle, DIY, Clock & Rhythm modes",
+        "FCC / CE / RoHS compliance",
+      ].map((line) => (
+        <div class="flex items-start gap-3 rounded-xl border border-slate-200 p-4 text-sm text-slate-700">
+          <span class="mt-0.5 text-[#2E7FB8]">✓</span>{line}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="bg-[#F6F8FB] py-16 sm:py-20">
+    <div class="wrap">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="display-md text-slate-900">Other Models.</h2>
+        <a href="/products/" class="text-sm font-semibold text-[#2E7FB8] hover:underline">See all 7 →</a>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((p) => <ProductCard product={p} compact />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import { SITE, PRODUCTS } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[#070C16] text-white/75">
+  <div class="wrap py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <img src="/images/logo.png" alt="HOO,PIX-STICK" class="h-12 w-auto max-w-[210px] object-contain" />
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-white/60">
+          {SITE.tagline}
+        </p>
+        <p class="mt-6 font-mono text-[11px] tracking-[0.18em] text-sky-300/80">
+          {SITE.slogan.toUpperCase()}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase">Explore</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="/products/" class="hover:text-white">All 7 Models</a></li>
+          <li><a href="/products/192x16-max/" class="hover:text-white">192x16 Max</a></li>
+          <li><a href="/applications/" class="hover:text-white">Applications</a></li>
+          <li><a href="/about/" class="hover:text-white">Factory &amp; Quality</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase">Resources</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="/support/" class="hover:text-white">Support &amp; FAQ</a></li>
+          <li><a href="/catalog/" class="hover:text-white">Catalog 2027</a></li>
+          <li><a href={SITE.catalogPdf} class="hover:text-white" download>PDF ↓</a></li>
+          <li><a href={SITE.catalogPpt} class="hover:text-white" download>PPT ↓</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="font-mono text-[11px] font-semibold tracking-[0.16em] text-white uppercase">Series</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="/products/#compact" class="hover:text-white">Compact</a></li>
+          <li><a href="/products/#medium" class="hover:text-white">Medium</a></li>
+          <li><a href="/products/#wide" class="hover:text-white">Wide</a></li>
+          <li><a href="/sitemap.xml" class="hover:text-white">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.legalName} · {SITE.name}. All rights reserved.</p>
+      <p class="font-mono tracking-wider">{SITE.domain} · {PRODUCTS.length} MODELS · CATALOG 2027</p>
+    </div>
+  </div>
+</footer>

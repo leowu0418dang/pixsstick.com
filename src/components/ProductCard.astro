@@ -1,0 +1,38 @@
+---
+import type { Product } from "../data/site";
+
+type Props = { product: Product; compact?: boolean };
+const { product, compact = false } = Astro.props;
+---
+
+<article class="card overflow-hidden flex flex-col">
+  <a href={`/products/${product.slug}/`} class="relative block bg-[#080D18] p-4 sm:p-5">
+    <img
+      src={product.image}
+      alt={`${product.model} flexible LED panel preview`}
+      class="w-full h-auto"
+      loading="lazy"
+    />
+    <span class="absolute left-6 top-6 rounded-full border border-sky-300/30 bg-[#070C16]/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-sky-300">
+      {product.badge}
+    </span>
+  </a>
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#2E7FB8] uppercase">{product.series}</span>
+      <span class="font-mono text-[11px] text-slate-400">{product.widthMm} mm</span>
+    </div>
+    <h3 class="mt-2 text-xl font-bold text-slate-900">
+      <a href={`/products/${product.slug}/`} class="hover:text-[#2E7FB8]">PIX-STICK {product.model}</a>
+    </h3>
+    {!compact && <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{product.summary}</p>}
+    <dl class="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 text-xs">
+      <div><dt class="font-mono text-[10px] uppercase text-slate-400">Pixels</dt><dd class="mt-1 font-semibold text-slate-800">{product.pixels}</dd></div>
+      <div><dt class="font-mono text-[10px] uppercase text-slate-400">Pitch</dt><dd class="mt-1 font-semibold text-slate-800">{product.pitch}</dd></div>
+      <div><dt class="font-mono text-[10px] uppercase text-slate-400">Power</dt><dd class="mt-1 font-semibold text-slate-800">{product.power.split("·")[0].trim()}</dd></div>
+    </dl>
+    <a href={`/products/${product.slug}/`} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#2E7FB8] hover:gap-3 transition-all">
+      View specifications <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

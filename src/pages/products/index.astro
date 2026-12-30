@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { PRODUCTS, SERIES_INFO, SITE, type Series } from "../../data/site";
+
+const seriesKeys: Series[] = ["Compact", "Medium", "Wide"];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `PIX-STICK Products — ${PRODUCTS.length} Flexible LED Models`,
+  url: `${SITE.url}/products/`,
+  description: SITE.description,
+};
+---
+
+<BaseLayout
+  title="Products — 7 Flexible LED Devil Eyes Models | PIX-STICK"
+  description="Compare all 7 PIX-STICK flexible LED panel models: 32x16 to 192x16 Max, 172 mm to 1765 mm, RGB full color, IP65, Bluetooth APP + remote."
+  canonical="/products/"
+  jsonLd={jsonLd}
+>
+  <section class="hero-glow grid-backdrop py-16 text-white sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Seven Sizes · One System</p>
+      <h1 class="display-xl mt-5">Find Your PIX-STICK.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+        Every model shares the same flexible PU + FPCB build, RGB full-color output, Bluetooth APP and remote control. Choose the width that fits your windshield, window or storefront.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={SITE.catalogPdf} class="btn btn-primary" download>Download Full Spec Sheet (PDF) ↓</a>
+        <a href="#comparison" class="btn btn-outline">Compare All 7 Models</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Series sections -->
+  {seriesKeys.map((key, idx) => {
+    const items = PRODUCTS.filter((p) => p.series === key);
+    const info = SERIES_INFO[key];
+    return (
+      <section id={key.toLowerCase()} class="wrap py-16 sm:py-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <p class="eyebrow">0{idx + 1} · {info.range}</p>
+            <h2 class="display-md mt-3 text-slate-900">{info.title}</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{info.description}</p>
+          </div>
+          <span class="font-mono text-xs tracking-wider text-slate-400">{items.length} MODELS</span>
+        </div>
+        <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p) => <ProductCard product={p} />)}
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Full comparison table -->
+  <section id="comparison" class="bg-[#F6F8FB] py-20 sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow">Technical Specifications</p>
+      <h2 class="display-lg mt-4 text-slate-900">Model Comparison.</h2>
+      <p class="mt-3 text-sm text-slate-600">All models: DC 5V · RGB full color · PU + FPCB · IP65 · Bluetooth APP + one-button remote · 12/24h clock &amp; date · music rhythm bar.</p>
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="spec-table min-w-[980px]">
+          <thead>
+            <tr>
+              <th>Model</th><th>Resolution</th><th>LEDs</th><th>Pitch</th><th>Size (cm)</th><th>Size (in)</th><th>Power</th><th>Weight</th><th>Carton</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRODUCTS.map((p) => (
+              <tr>
+                <th><a href={`/products/${p.slug}/`} class="hover:text-[#2E7FB8]">{p.model}</a></th>
+                <td>{p.pixels}</td>
+                <td>{p.leds.toLocaleString()}</td>
+                <td>{p.pitch}</td>
+                <td>{p.sizeCm}</td>
+                <td>{p.sizeIn}</td>
+                <td>{p.power}</td>
+                <td>{p.weight}</td>
+                <td>{p.pcsPerCarton} pcs</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-xs leading-relaxed text-slate-500">
+        Compact series (32x16 – 96x16): color box 3.94×3.94×5.12 in (3.93×3.93×5.11 in for 96x16), master carton 20.87×16.54×11.02 in, 40 pcs/carton.
+        Wide series (96x16 Plus – 192x16 Max): color box 7.87×5.2×5.2 in, master carton 16.54×16.54×11.02 in, 12 pcs/carton.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

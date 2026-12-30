@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqList from "../components/FaqList.astro";
+import { SITE, APP_MODES } from "../data/site";
+---
+
+<BaseLayout
+  title="Support, Installation & FAQ | PIX-STICK"
+  description="PIX-STICK installation guide, Bluetooth app modes, power requirements, packaging details and frequently asked questions."
+  canonical="/support/"
+>
+  <section class="hero-glow grid-backdrop py-16 text-white sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Support &amp; Usage</p>
+      <h1 class="display-xl mt-5">Setup in Minutes.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+        Stick, power, connect, create — PIX-STICK is designed to work straight out of the box with no wiring or mounting hardware.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24">
+    <p class="eyebrow">Four Simple Steps</p>
+    <h2 class="display-md mt-4 text-slate-900">How to Get Started.</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        ["01", "Clean & Stick", "Clean and dry the glass or flat surface, then apply gently along the curve."],
+        ["02", "Connect 5V Power", "Use a regulated 5V source matching the model rating: 2A compact / 4A wide."],
+        ["03", "Pair by Bluetooth", "Install the iOS / Android app and connect to the panel; one-button remote also included."],
+        ["04", "Create & Play", "Pick Text, Gallery, Doodle, DIY, Clock or Rhythm and make it yours."],
+      ].map(([n, title, body]) => (
+        <div class="card p-6">
+          <span class="font-mono text-xs font-semibold text-[#2E7FB8]">{n}</span>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">{title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">{body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#F6F8FB] py-16 sm:py-24">
+    <div class="wrap grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow">App Functions</p>
+        <h2 class="display-md mt-4 text-slate-900">Your Screen, Your Rules.</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600">
+          Everything runs from your phone over Bluetooth — plus a one-button remote for quick changes on the road.
+        </p>
+        <div class="mt-8 grid gap-3 sm:grid-cols-2">
+          {APP_MODES.map((m) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-4">
+              <p class="text-sm font-bold text-slate-900">{m.title}</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">{m.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 lg:col-span-7">
+        {["man_hero.jpg", "man_connect.jpg", "man_text.jpg", "man_diy.jpg", "man_rhythm.jpg", "man_remote.jpg"].map((f) => (
+          <img src={`/images/${f}`} alt="PIX-STICK app interface" class="w-full rounded-xl border border-slate-200 object-cover" loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24">
+    <p class="eyebrow">Frequently Asked Questions</p>
+    <h2 class="display-md mt-4 text-slate-900">Good to Know.</h2>
+    <div class="mt-8"><FaqList /></div>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={SITE.catalogPdf} class="btn btn-dark" download>Download 2027 Catalog ↓</a>
+      <a href="/products/" class="btn btn-outline-dark">Compare All Models →</a>
+    </div>
+  </section>
+</BaseLayout>

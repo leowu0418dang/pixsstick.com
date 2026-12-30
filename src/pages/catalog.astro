@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, PRODUCTS } from "../data/site";
+---
+
+<BaseLayout
+  title="Catalog 2027 — Download PDF & PPT | PIX-STICK"
+  description="Download the PIX-STICK 2027 product catalog (PDF) and presentation deck (PPT): all 7 flexible LED models, specifications, applications and factory capability."
+  canonical="/catalog/"
+>
+  <section class="hero-glow grid-backdrop py-16 text-white sm:py-24">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--light">Product Catalog · 2027</p>
+      <h1 class="display-xl mt-5">The Full Picture.</h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+        Seven models, complete dimensions, power and packaging data, real road applications and factory credentials — ready to download and share.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={SITE.catalogPdf} class="btn btn-primary" download>Download PDF Catalog ↓</a>
+        <a href={SITE.catalogPpt} class="btn btn-outline" download>Download PPT Deck ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 sm:py-24">
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="card p-8">
+        <p class="font-mono text-[11px] tracking-[0.16em] text-[#2E7FB8] uppercase">Print Ready · A4 · 10 Pages</p>
+        <h2 class="mt-4 text-2xl font-bold text-slate-900">2027 Product Catalog (PDF)</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">Complete brand story, factory capability, seven-model width comparison, full specifications, truck showcase, applications and engineering details.</p>
+        <a href={SITE.catalogPdf} class="btn btn-dark mt-7" download>Download PDF ↓</a>
+      </div>
+      <div class="card p-8">
+        <p class="font-mono text-[11px] tracking-[0.16em] text-[#2E7FB8] uppercase">Presentation · 16:9 · 10 Slides</p>
+        <h2 class="mt-4 text-2xl font-bold text-slate-900">2027 Sales Deck (PPT)</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">Widescreen deck with the same verified product data, reformatted for meetings, distributor presentations and trade-show screens.</p>
+        <a href={SITE.catalogPpt} class="btn btn-dark mt-7" download>Download PPT ↓</a>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <p class="eyebrow">In This Catalog</p>
+      <h2 class="display-md mt-4 text-slate-900">All {PRODUCTS.length} Models at a Glance.</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {PRODUCTS.map((p) => (
+          <a href={`/products/${p.slug}/`} class="card p-5">
+            <p class="font-mono text-[10px] tracking-[0.14em] text-[#2E7FB8] uppercase">{p.series}</p>
+            <p class="mt-2 font-display text-lg font-bold text-slate-900">PIX-{p.model}</p>
+            <p class="mt-2 text-xs text-slate-600">{p.pixels} · {p.pitch} · {p.widthMm} mm</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
