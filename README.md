@@ -1,4 +1,4 @@
-# PIX-STICK Official Website (`pixstick.com`)
+# PIX-STICK Official Website (`pixsstick.com`)
 
 A free, static, premium B2B export website for PIX-STICK flexible LED devil eyes. No inquiry forms, no shopping cart, no online payment, no backend or database — just a fast, SEO/GEO-friendly brand and product catalog site.
 
@@ -26,7 +26,7 @@ npm run preview
 | `/catalog/` | Downloadable 2027 PDF catalog and PPT deck |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Search engine & AI-search (GEO) discovery files |
 
-## Free hosting & connecting `pixstick.com`
+## Free hosting & connecting `pixsstick.com`
 
 The site is 100% static (`dist/`), so hosting costs **$0**. Two recommended free options:
 
@@ -34,8 +34,8 @@ The site is 100% static (`dist/`), so hosting costs **$0**. Two recommended free
 
 1. Push this repository to GitHub (`main` branch).
 2. In the repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/ (root)` → Save**.
-3. `public/CNAME` already contains `pixstick.com`, so GitHub Pages will use your custom domain automatically.
-4. At your domain registrar (where `pixstick.com` is registered), add DNS records:
+3. `public/CNAME` already contains `pixsstick.com`, so GitHub Pages will use your custom domain automatically.
+4. At your domain registrar (where `pixsstick.com` is registered), add DNS records:
 
 | Type | Name | Value |
 | --- | --- | --- |
@@ -51,9 +51,9 @@ The site is 100% static (`dist/`), so hosting costs **$0**. Two recommended free
 
 1. Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git** → select this repo.
 2. Build command: `npm run build`; Build output directory: `dist`.
-3. Add custom domain `pixstick.com` in the project's **Custom domains** tab; Cloudflare gives you the exact `A` / `CNAME` records to set at your registrar (or transfer nameservers to Cloudflare).
+3. Add custom domain `pixsstick.com` in the project's **Custom domains** tab; Cloudflare gives you the exact `A` / `CNAME` records to set at your registrar (or transfer nameservers to Cloudflare).
 
-> `SITE_URL` controls canonical URLs, Open Graph, JSON-LD and sitemap. It defaults to `https://pixstick.com`; to preview under another origin, set `SITE_URL=https://your-staging-domain` during build.
+> `SITE_URL` controls canonical URLs, Open Graph, JSON-LD and sitemap. It defaults to `https://pixsstick.com`; to preview under another origin, set `SITE_URL=https://your-staging-domain` during build.
 
 ## Updating content
 

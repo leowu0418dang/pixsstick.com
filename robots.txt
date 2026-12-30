@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixstick.com/sitemap.xml
+Sitemap: https://pixsstick.com/sitemap.xml
