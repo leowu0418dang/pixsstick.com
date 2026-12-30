@@ -1,0 +1,27 @@
+# PIX-STICK — Flexible LED Devil Eyes
+> Site: https://pixstick.com
+> Brand: PIX-STICK (Shenzhen Pix Technology, est. 2018, Shenzhen)
+> Slogan: What's Magic? Just Stick It.
+
+## Products
+- PIX-STICK 32x16: 16 × 32 px (512 RGB LEDs), pitch P4, 7 × 17.2 cm (172 mm), 5V 2A · 10 W, 224 g, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/32x16/
+- PIX-STICK 64x16: 16 × 64 px (1024 RGB LEDs), pitch P4.5, 8 × 35 cm (350 mm), 5V 2A · 10 W, 278 g, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/64x16/
+- PIX-STICK 64x20 Plus: 20 × 64 px (1280 RGB LEDs), pitch P4.5, 10.2 × 34.6 cm (346 mm), 5V 2A · 10 W, 306 g, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/64x20-plus/
+- PIX-STICK 96x16: 16 × 96 px (1536 RGB LEDs), pitch P6, 12 × 59.5 cm (595 mm), 5V 2A · 10 W, 387 g, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/96x16/
+- PIX-STICK 96x16 Plus: 16 × 96 px (1536 RGB LEDs), pitch P9, 19.2 × 90 cm (900 mm), DC 5V 4A · 20 W, 1.08 kg, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/96x16-plus/
+- PIX-STICK 144x16 Pro: 16 × 144 px (2304 RGB LEDs), pitch P9, 19.2 × 133 cm (1330 mm), DC 5V 4A · 20 W, 1.58 kg, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/144x16-pro/
+- PIX-STICK 192x16 Max: 16 × 192 px (3072 RGB LEDs), pitch P9, 19.2 × 176.5 cm (1765 mm), DC 5V 4A · 20 W, 1.90 kg, IP65 PU + FPCB, Bluetooth APP + remote. https://pixstick.com/products/192x16-max/
+
+## Key facts
+- All models: DC 5V, RGB full color, PU waterproof glue + FPCB flexible circuit, IP65, Bluetooth APP (iOS/Android) + one-button remote.
+- Compact series (32x16, 64x16, 64x20 Plus, 96x16): 5V 2A / 10 W, 4.5 m USB cable, 40 pcs/master carton.
+- Wide series (96x16 Plus, 144x16 Pro, 192x16 Max): DC 5V 4A / 20 W, 3.5 m cable, changeable-plug adapter, 12 pcs/master carton.
+- Certifications: IATF 16949, CE, FCC Part 15B, RoHS, IP65.
+- 2027 Catalog PDF: https://pixstick.com/downloads/PIX-STICK_Product_Catalog_2027.pdf
+
+## Main pages
+- Products: https://pixstick.com/products/
+- Applications: https://pixstick.com/applications/
+- Factory: https://pixstick.com/about/
+- Support & FAQ: https://pixstick.com/support/
+- Catalog 2027: https://pixstick.com/catalog/

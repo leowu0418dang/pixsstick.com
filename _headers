@@ -1,0 +1,9 @@
+/*
+  Cache policies for static hosting (Cloudflare Pages / GitHub Pages).
+  HTML is always fresh; hashed/static assets are cached.
+*/
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+*/
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
