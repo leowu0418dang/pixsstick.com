@@ -10,6 +10,7 @@ export const GET: APIRoute = ({ site, url }) => {
     `> Site: ${origin}`,
     `> Brand: ${SITE.name} (${SITE.legalName}, est. ${SITE.founded}, Shenzhen)`,
     `> Slogan: ${SITE.slogan}`,
+    `> Contact: ${SITE.email}`,
     "",
     "## Products",
     ...PRODUCTS.map(
