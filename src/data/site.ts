@@ -30,6 +30,7 @@ export const SITE = {
   legalName: "Shenzhen Pix Technology",
   domain: "pixsstick.com",
   url: "https://pixsstick.com",
+  email: "leo@pixsstick.com",
   founded: 2018,
   slogan: "What's Magic? Just Stick It.",
   closing: "Stick It Your Way. Light Up Your Ride.",

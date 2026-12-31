@@ -71,5 +71,13 @@ import { SITE, APP_MODES } from "../data/site";
       <a href={SITE.catalogPdf} class="btn btn-dark" download>Download 2027 Catalog ↓</a>
       <a href="/products/" class="btn btn-outline-dark">Compare All Models →</a>
     </div>
+    <div class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+      <div>
+        <p class="eyebrow">Direct Contact</p>
+        <p class="mt-2 text-base font-bold text-slate-900">Questions about specs, samples or orders?</p>
+        <p class="mt-1 text-sm text-slate-600">Reach us directly by email — no form needed.</p>
+      </div>
+      <a href={`mailto:${SITE.email}`} class="btn btn-outline-dark mt-5 shrink-0 sm:mt-0">{SITE.email} →</a>
+    </div>
   </section>
 </BaseLayout>
