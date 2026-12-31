@@ -2,6 +2,7 @@
 > Site: https://pixsstick.com
 > Brand: PIX-STICK (Shenzhen Pix Technology, est. 2018, Shenzhen)
 > Slogan: What's Magic? Just Stick It.
+> Contact: leo@pixsstick.com
 
 ## Products
 - PIX-STICK 32x16: 16 × 32 px (512 RGB LEDs), pitch P4, 7 × 17.2 cm (172 mm), 5V 2A · 10 W, 224 g, IP65 PU + FPCB, Bluetooth APP + remote. https://pixsstick.com/products/32x16/
