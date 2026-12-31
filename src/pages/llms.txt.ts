@@ -30,6 +30,7 @@ export const GET: APIRoute = ({ site, url }) => {
     `- Applications: ${origin}/applications/`,
     `- Factory: ${origin}/about/`,
     `- Support & FAQ: ${origin}/support/`,
+    `- Contact: ${SITE.email} | ${origin}/contact/`,
     `- Catalog 2027: ${origin}/catalog/`,
     "",
   ];

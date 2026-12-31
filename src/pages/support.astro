@@ -83,23 +83,3 @@ import { SITE, APP_MODES } from "../data/site";
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  const alignContactHash = () => {
-    if (window.location.hash !== "#contact") return;
-    document.documentElement.style.scrollBehavior = "auto";
-    const el = document.getElementById("contact");
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 96;
-    window.scrollTo({ top, behavior: "instant" });
-  };
-  alignContactHash();
-  window.addEventListener("load", () => {
-    alignContactHash();
-    setTimeout(alignContactHash, 300);
-  });
-  window.addEventListener("hashchange", () => {
-    alignContactHash();
-    setTimeout(alignContactHash, 300);
-  });
-</script>

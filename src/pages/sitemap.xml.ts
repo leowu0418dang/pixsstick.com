@@ -11,6 +11,7 @@ export const GET: APIRoute = ({ site, url }) => {
     "/applications/",
     "/about/",
     "/support/",
+    "/contact/",
     "/catalog/",
     ...PRODUCTS.map((p) => `/products/${p.slug}/`),
   ];

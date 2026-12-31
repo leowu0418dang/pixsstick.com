@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../data/site";
+---
+
+<BaseLayout
+  title={`Contact | ${SITE.name}`}
+  description={`For inquiries about PIX-STICK products, specifications, samples or catalog, contact ${SITE.email} directly.`}
+  canonical="/contact/"
+>
+  <section class="hero-glow grid-backdrop py-20 text-white sm:py-28">
+    <div class="wrap max-w-3xl">
+      <p class="eyebrow eyebrow--light">Contact</p>
+      <h1 class="display-xl mt-5">For Inquiries,<br /><span class="text-sky-400">Write to Us Directly.</span></h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/70">
+        Questions about specifications, samples, catalog details or cooperation? Email us directly — no form needed.
+      </p>
+
+      <div class="mt-10 rounded-2xl border border-white/15 bg-white/5 p-7 sm:p-9">
+        <p class="eyebrow eyebrow--light">Direct Email</p>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="mt-4 inline-block break-all font-display text-2xl font-bold text-sky-300 transition hover:text-white sm:text-3xl"
+        >
+          {SITE.email}
+        </a>
+        <p class="mt-4 text-sm text-white/55">Click the address to open your email client.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={`mailto:${SITE.email}`} class="btn btn-primary">Email Us →</a>
+          <a href={SITE.catalogPdf} class="btn btn-outline" download>Download 2027 Catalog ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
