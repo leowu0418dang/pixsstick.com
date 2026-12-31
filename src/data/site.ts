@@ -27,7 +27,7 @@ export type Product = {
 
 export const SITE = {
   name: "PIX-STICK",
-  legalName: "Shenzhen Pix Technology",
+  legalName: "Pix Technology",
   domain: "pixsstick.com",
   url: "https://pixsstick.com",
   email: "leo@pixsstick.com",
@@ -249,7 +249,7 @@ export const CERTIFICATIONS = ["IATF 16949", "CE", "FCC Part 15B", "RoHS", "IP65
 
 export const FACTORY_FACTS = [
   { value: "2018", label: "Founded in Shenzhen" },
-  { value: "150+", label: "Domestic & international patents" },
+  { value: "15+", label: "Domestic & international patents" },
   { value: "20+ yrs", label: "Display engineering experience" },
   { value: "3", label: "Application fields" },
 ];
